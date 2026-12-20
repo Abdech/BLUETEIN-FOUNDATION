@@ -1,259 +1,1489 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bluetein Humanitarian Foundation | Maitama, Abuja</title>
-<meta name="description" content="Bluetein Humanitarian Foundation empowers youths, women and the less privileged through skills, enterprise, peace-building and scholarships. Registered Incorporated Trustees, Abuja, Nigeria.">
-<link rel="icon" href="logo.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--blue:#1B2BE0;--red:#E8212B;--ink:#0E1330;--paper:#F5F2EC;--sand:#EAE5DA;--line:#D8D2C4;--mute:#5d6076;--serif:'Fraunces',Georgia,serif;--sans:'Manrope','Helvetica Neue',Arial,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.02em}
-.eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.eyebrow:before{content:"";width:34px;height:2px;background:currentColor}
-/* top strip + nav */
-.strip{background:var(--ink);color:#c9ccdf;font-size:.78rem;padding:9px 0}
-.strip .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.strip b{color:#fff;font-weight:700}
-header{position:sticky;top:0;z-index:50;background:rgba(245,242,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;height:76px}
-.brand{display:flex;align-items:center;gap:14px}
-.brand svg{width:40px;height:48px}
-.brand span{display:flex;flex-direction:column;line-height:1.1}
-.brand strong{font-weight:800;letter-spacing:.2em;color:var(--blue);font-size:1.05rem}
-.brand em{font-style:normal;font-size:.62rem;letter-spacing:.24em;color:var(--red);font-weight:700;margin-top:4px}
-.links{display:flex;gap:34px;align-items:center;font-size:.9rem;font-weight:600}
-.links a:hover{color:var(--blue)}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;font-weight:700;font-size:.92rem;border:2px solid var(--blue);background:var(--blue);color:#fff;transition:.25s;cursor:pointer;font-family:inherit}
-.btn:hover{background:var(--ink);border-color:var(--ink)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:#fff}
-.btn.red{background:var(--red);border-color:var(--red)}
-.btn.red:hover{background:#fff;color:var(--red)}
-/* photo slots: real image on top, designed fallback underneath */
-.ph{position:relative;overflow:hidden;background:linear-gradient(155deg,#1B2BE0 0%,#0E1330 78%);color:#fff}
-.ph.warm{background:linear-gradient(155deg,#E8212B 0%,#7a0f16 80%)}
-.ph.sand{background:linear-gradient(155deg,#cfc7b4,#a89f88)}
-.ph:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px)}
-.ph svg.wm{position:absolute;right:-8%;bottom:-6%;width:62%;opacity:.13}
-.ph small{position:absolute;left:18px;bottom:16px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.75}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
-/* hero */
-.hero{padding:70px 0 90px;position:relative}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center}
-.hero h1{font-size:clamp(2.7rem,5.4vw,4.9rem);font-weight:600}
-.hero h1 em{font-style:italic;color:var(--blue);font-weight:400}
-.hero p.lead{font-size:1.2rem;color:var(--mute);max-width:520px;margin:28px 0 38px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero-media{position:relative;padding-bottom:70px}
-.hero-media .big{aspect-ratio:4/5;border-radius:220px 220px 6px 6px}
-.hero-media .small{position:absolute;left:-60px;bottom:0;width:48%;aspect-ratio:1;border:10px solid var(--paper);border-radius:50%}
-.badge{position:absolute;right:-12px;top:44px;z-index:5;background:var(--red);color:#fff;padding:14px 18px;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.4;box-shadow:0 14px 30px rgba(14,19,48,.25)}
-.badge b{display:block;font-family:var(--serif);font-size:1.35rem;letter-spacing:0;text-transform:none}
-/* about */
-.about{background:var(--ink);color:#fff;padding:110px 0;position:relative;overflow:hidden}
-.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
-.about .ph{aspect-ratio:1/1.05}
-.about h2{font-size:clamp(2rem,3.6vw,3.2rem);margin-bottom:26px}
-.about p{color:#c3c6dc;font-size:1.05rem;margin-bottom:18px}
-.about .quote{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:#fff;border-left:3px solid var(--red);padding-left:22px;margin-top:30px}
-/* programmes */
-.progs{padding:120px 0 40px}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:70px;flex-wrap:wrap}
-.head h2{font-size:clamp(2.1rem,4vw,3.5rem);max-width:640px}
-.head p{max-width:380px;color:var(--mute)}
-.prog{display:grid;grid-template-columns:90px 1fr 1fr;gap:44px;align-items:center;padding:46px 0;border-top:1px solid var(--line)}
-.prog:last-child{border-bottom:1px solid var(--line)}
-.prog .n{font-family:var(--serif);font-size:3.6rem;color:var(--red);line-height:1}
-.prog h3{font-size:2rem;margin-bottom:14px}
-.prog p{color:var(--mute);margin-bottom:18px}
-.prog ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.prog li{font-size:.78rem;font-weight:700;padding:7px 14px;border:1px solid var(--ink);border-radius:30px}
-.prog .ph{aspect-ratio:16/10;border-radius:4px}
-.prog:nth-child(even) .ph{order:-1;grid-column:2}
-.prog:nth-child(even) .n{grid-column:1;grid-row:1}
-.prog:nth-child(even) .txt{grid-column:3;grid-row:1}
-/* band */
-.band{margin:90px 0 0;position:relative;min-height:440px;display:flex;align-items:center}
-.band .ph{position:absolute;inset:0}
-.band .ph:after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(90deg,rgba(14,19,48,.9),rgba(14,19,48,.35))}
-.band .wrap{position:relative;z-index:5;color:#fff}
-.band h2{font-size:clamp(2rem,4vw,3.4rem);max-width:760px}
-.band h2 em{color:#ff7a82;font-weight:400}
-/* governance */
-.gov{padding:120px 0}
-.gov .grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink)}
-.gov .cell{padding:34px 28px;border-right:1px solid var(--ink)}
-.gov .cell:last-child{border-right:0}
-.gov .cell b{font-family:var(--serif);font-size:1.5rem;display:block;margin-bottom:12px;line-height:1.15}
-.gov .cell p{font-size:.92rem;color:var(--mute)}
-.gov .cell span{font-size:.7rem;font-weight:800;letter-spacing:.18em;color:var(--blue);display:block;margin-bottom:26px}
-.facts{margin-top:46px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-.facts div{border-top:3px solid var(--blue);padding-top:14px}
-.facts small{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:700}
-.facts strong{font-family:var(--serif);font-size:1.3rem}
-/* leadership */
-.lead-s{background:var(--sand);padding:110px 0}
-.people{display:grid;grid-template-columns:repeat(2,1fr);gap:50px;max-width:860px}
-.person .ph{aspect-ratio:4/4.4;margin-bottom:20px;border-radius:4px}
-.person .ph.init:after{content:attr(data-i);position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:5rem;z-index:1;opacity:.9}
-.person h3{font-size:1.6rem}
-.person p{color:var(--red);font-weight:800;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;margin-top:6px}
-/* involve */
-.involve{padding:120px 0}
-.involve .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px}
-.involve h2{font-size:clamp(2rem,3.8vw,3.3rem);margin-bottom:24px}
-.involve p{color:var(--mute);margin-bottom:28px}
-.ways{list-style:none}
-.ways li{padding:18px 0;border-top:1px solid var(--line);display:flex;gap:16px;font-weight:600}
-.ways li:last-child{border-bottom:1px solid var(--line)}
-.ways i{font-style:normal;color:var(--red);font-family:var(--serif);font-weight:700}
-form{background:#fff;padding:40px;border-top:5px solid var(--blue);box-shadow:0 24px 50px -24px rgba(14,19,48,.35)}
-form h3{font-size:1.6rem;margin-bottom:22px}
-label{display:block;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:16px 0 6px;color:var(--mute)}
-input,select,textarea{width:100%;font:inherit;padding:13px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:0}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:-1px}
-form .btn{margin-top:24px;width:100%;justify-content:center}
-/* footer */
-footer{background:var(--ink);color:#b8bbd2;padding:80px 0 30px}
-footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:60px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.14)}
-footer h4{color:#fff;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
-footer a:hover{color:#fff}
-footer .brand strong{color:#fff}
-footer .brand em{color:#ff7a82}
-footer p{font-size:.92rem;margin-bottom:8px}
-.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;font-size:.78rem}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
-.rv.in{opacity:1;transform:none}
-@media(max-width:960px){
- .links a:not(.btn){display:none}
- .hero .wrap,.about .wrap,.involve .wrap{grid-template-columns:1fr;gap:50px}
- .hero-media{max-width:440px}.hero-media .small{left:-10px}
- .prog,.prog:nth-child(even){grid-template-columns:1fr;gap:22px}
- .prog:nth-child(even) .ph,.prog:nth-child(even) .n,.prog:nth-child(even) .txt{grid-column:auto;grid-row:auto;order:0}
- .gov .grid,.facts{grid-template-columns:1fr 1fr}.gov .cell{border-bottom:1px solid var(--ink)}
- footer .cols{grid-template-columns:1fr}.people{grid-template-columns:1fr}
-}
-@media(max-width:560px){.wrap{padding:0 20px}.gov .grid,.facts{grid-template-columns:1fr}.brand em{display:none}.strip .wrap span:last-child{display:none}}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="mark" viewBox="172 84 286 356"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path d="M200 110H320A55 55 0 0 1 320 220H200M200 110V410M200 220H335A95 95 0 0 1 335 410H200" stroke="#E8212B" stroke-width="40"/>
-<path d="M200 110H320A55 55 0 0 1 320 220H200M200 110V410M200 220H335A95 95 0 0 1 335 410H200" stroke="#F5F2EC" stroke-width="22"/>
-<path d="M200 110H320A55 55 0 0 1 320 220H200M200 110V410M200 220H335A95 95 0 0 1 335 410H200" stroke="#1B2BE0" stroke-width="8"/>
-<path d="M295 352C250 322 252 285 276 285 287 285 295 292 295 300 295 292 303 285 314 285 338 285 340 322 295 352Z" fill="#E8212B" stroke="none"/></g></symbol>
-<symbol id="markw" viewBox="172 84 286 356"><g fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M200 110H320A55 55 0 0 1 320 220H200M200 110V410M200 220H335A95 95 0 0 1 335 410H200"/></g></symbol>
-</defs></svg>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bluetein Humanitarian Foundation | Maitama, Abuja</title>
+    <meta
+      name="description"
+      content="Bluetein Humanitarian Foundation empowers youths, women and the less privileged through skills, enterprise, peace-building and scholarships. Registered Incorporated Trustees, Abuja, Nigeria."
+    />
+    <link rel="icon" href="logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue: #1b2be0;
+        --red: #e8212b;
+        --ink: #0e1330;
+        --paper: #f5f2ec;
+        --sand: #eae5da;
+        --line: #d8d2c4;
+        --mute: #5d6076;
+        --serif: "Fraunces", Georgia, serif;
+        --sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--sans);
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--serif);
+        font-weight: 600;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+      }
+      .eyebrow {
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--red);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+      .eyebrow:before {
+        content: "";
+        width: 34px;
+        height: 2px;
+        background: currentColor;
+      }
+      /* top strip + nav */
+      .strip {
+        background: var(--ink);
+        color: #c9ccdf;
+        font-size: 0.78rem;
+        padding: 9px 0;
+      }
+      .strip .wrap {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .strip b {
+        color: #fff;
+        font-weight: 700;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(245, 242, 236, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 76px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .brand svg {
+        width: 40px;
+        height: 48px;
+      }
+      .brand span {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+      .brand strong {
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        color: var(--blue);
+        font-size: 1.05rem;
+      }
+      .brand em {
+        font-style: normal;
+        font-size: 0.62rem;
+        letter-spacing: 0.24em;
+        color: var(--red);
+        font-weight: 700;
+        margin-top: 4px;
+      }
+      .links {
+        display: flex;
+        gap: 34px;
+        align-items: center;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      .links a:hover {
+        color: var(--blue);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 28px;
+        font-weight: 700;
+        font-size: 0.92rem;
+        border: 2px solid var(--blue);
+        background: var(--blue);
+        color: #fff;
+        transition: 0.25s;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .btn:hover {
+        background: var(--ink);
+        border-color: var(--ink);
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--ink);
+        border-color: var(--ink);
+      }
+      .btn.ghost:hover {
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn.red {
+        background: var(--red);
+        border-color: var(--red);
+      }
+      .btn.red:hover {
+        background: #fff;
+        color: var(--red);
+      }
+      /* photo slots: real image on top, designed fallback underneath */
+      .ph {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(155deg, #1b2be0 0%, #0e1330 78%);
+        color: #fff;
+      }
+      .ph.warm {
+        background: linear-gradient(155deg, #e8212b 0%, #7a0f16 80%);
+      }
+      .ph.sand {
+        background: linear-gradient(155deg, #cfc7b4, #a89f88);
+      }
+      .ph:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.05) 0 2px,
+          transparent 2px 22px
+        );
+      }
+      .ph svg.wm {
+        position: absolute;
+        right: -8%;
+        bottom: -6%;
+        width: 62%;
+        opacity: 0.13;
+      }
+      .ph small {
+        position: absolute;
+        left: 18px;
+        bottom: 16px;
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 700;
+        opacity: 0.75;
+      }
+      .ph img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 2;
+      }
+      /* hero */
+      .hero {
+        padding: 70px 0 90px;
+        position: relative;
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 70px;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(2.7rem, 5.4vw, 4.9rem);
+        font-weight: 600;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--blue);
+        font-weight: 400;
+      }
+      .hero p.lead {
+        font-size: 1.2rem;
+        color: var(--mute);
+        max-width: 520px;
+        margin: 28px 0 38px;
+      }
+      .cta {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .hero-media {
+        position: relative;
+        padding-bottom: 70px;
+      }
+      .hero-media .big {
+        aspect-ratio: 4/5;
+        border-radius: 220px 220px 6px 6px;
+      }
+      .hero-media .small {
+        position: absolute;
+        left: -60px;
+        bottom: 0;
+        width: 48%;
+        aspect-ratio: 1;
+        border: 10px solid var(--paper);
+        border-radius: 50%;
+      }
+      .badge {
+        position: absolute;
+        right: -12px;
+        top: 44px;
+        z-index: 5;
+        background: var(--red);
+        color: #fff;
+        padding: 14px 18px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        line-height: 1.4;
+        box-shadow: 0 14px 30px rgba(14, 19, 48, 0.25);
+      }
+      .badge b {
+        display: block;
+        font-family: var(--serif);
+        font-size: 1.35rem;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      /* about */
+      .about {
+        background: var(--ink);
+        color: #fff;
+        padding: 110px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .about .wrap {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 80px;
+        align-items: center;
+      }
+      .about .ph {
+        aspect-ratio: 1/1.05;
+      }
+      .about h2 {
+        font-size: clamp(2rem, 3.6vw, 3.2rem);
+        margin-bottom: 26px;
+      }
+      .about p {
+        color: #c3c6dc;
+        font-size: 1.05rem;
+        margin-bottom: 18px;
+      }
+      .about .quote {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 1.35rem;
+        color: #fff;
+        border-left: 3px solid var(--red);
+        padding-left: 22px;
+        margin-top: 30px;
+      }
+      /* programmes */
+      .progs {
+        padding: 120px 0 40px;
+      }
+      .head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 40px;
+        margin-bottom: 70px;
+        flex-wrap: wrap;
+      }
+      .head h2 {
+        font-size: clamp(2.1rem, 4vw, 3.5rem);
+        max-width: 640px;
+      }
+      .head p {
+        max-width: 380px;
+        color: var(--mute);
+      }
+      .prog {
+        display: grid;
+        grid-template-columns: 90px 1fr 1fr;
+        gap: 44px;
+        align-items: center;
+        padding: 46px 0;
+        border-top: 1px solid var(--line);
+      }
+      .prog:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .prog .n {
+        font-family: var(--serif);
+        font-size: 3.6rem;
+        color: var(--red);
+        line-height: 1;
+      }
+      .prog h3 {
+        font-size: 2rem;
+        margin-bottom: 14px;
+      }
+      .prog p {
+        color: var(--mute);
+        margin-bottom: 18px;
+      }
+      .prog ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .prog li {
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 7px 14px;
+        border: 1px solid var(--ink);
+        border-radius: 30px;
+      }
+      .prog .ph {
+        aspect-ratio: 16/10;
+        border-radius: 4px;
+      }
+      .prog:nth-child(even) .ph {
+        order: -1;
+        grid-column: 2;
+      }
+      .prog:nth-child(even) .n {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      .prog:nth-child(even) .txt {
+        grid-column: 3;
+        grid-row: 1;
+      }
+      /* band */
+      .band {
+        margin: 90px 0 0;
+        position: relative;
+        min-height: 440px;
+        display: flex;
+        align-items: center;
+      }
+      .band .ph {
+        position: absolute;
+        inset: 0;
+      }
+      .band .ph:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        background: linear-gradient(
+          90deg,
+          rgba(14, 19, 48, 0.9),
+          rgba(14, 19, 48, 0.35)
+        );
+      }
+      .band .wrap {
+        position: relative;
+        z-index: 5;
+        color: #fff;
+      }
+      .band h2 {
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        max-width: 760px;
+      }
+      .band h2 em {
+        color: #ff7a82;
+        font-weight: 400;
+      }
+      /* governance */
+      .gov {
+        padding: 120px 0;
+      }
+      .gov .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border: 1px solid var(--ink);
+      }
+      .gov .cell {
+        padding: 34px 28px;
+        border-right: 1px solid var(--ink);
+      }
+      .gov .cell:last-child {
+        border-right: 0;
+      }
+      .gov .cell b {
+        font-family: var(--serif);
+        font-size: 1.5rem;
+        display: block;
+        margin-bottom: 12px;
+        line-height: 1.15;
+      }
+      .gov .cell p {
+        font-size: 0.92rem;
+        color: var(--mute);
+      }
+      .gov .cell span {
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        color: var(--blue);
+        display: block;
+        margin-bottom: 26px;
+      }
+      .facts {
+        margin-top: 46px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 28px;
+      }
+      .facts div {
+        border-top: 3px solid var(--blue);
+        padding-top: 14px;
+      }
+      .facts small {
+        display: block;
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--mute);
+        font-weight: 700;
+      }
+      .facts strong {
+        font-family: var(--serif);
+        font-size: 1.3rem;
+      }
+      /* leadership */
+      .lead-s {
+        background: var(--sand);
+        padding: 110px 0;
+      }
+      .people {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 50px;
+        max-width: 860px;
+      }
+      .person .ph {
+        aspect-ratio: 4/4.4;
+        margin-bottom: 20px;
+        border-radius: 4px;
+      }
+      .person .ph.init:after {
+        content: attr(data-i);
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-family: var(--serif);
+        font-size: 5rem;
+        z-index: 1;
+        opacity: 0.9;
+      }
+      .person h3 {
+        font-size: 1.6rem;
+      }
+      .person p {
+        color: var(--red);
+        font-weight: 800;
+        font-size: 0.76rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        margin-top: 6px;
+      }
+      /* involve */
+      .involve {
+        padding: 120px 0;
+      }
+      .involve .wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+      }
+      .involve h2 {
+        font-size: clamp(2rem, 3.8vw, 3.3rem);
+        margin-bottom: 24px;
+      }
+      .involve p {
+        color: var(--mute);
+        margin-bottom: 28px;
+      }
+      .ways {
+        list-style: none;
+      }
+      .ways li {
+        padding: 18px 0;
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 16px;
+        font-weight: 600;
+      }
+      .ways li:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .ways i {
+        font-style: normal;
+        color: var(--red);
+        font-family: var(--serif);
+        font-weight: 700;
+      }
+      form {
+        background: #fff;
+        padding: 40px;
+        border-top: 5px solid var(--blue);
+        box-shadow: 0 24px 50px -24px rgba(14, 19, 48, 0.35);
+      }
+      form h3 {
+        font-size: 1.6rem;
+        margin-bottom: 22px;
+      }
+      label {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin: 16px 0 6px;
+        color: var(--mute);
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        font: inherit;
+        padding: 13px 14px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 0;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: 2px solid var(--blue);
+        outline-offset: -1px;
+      }
+      form .btn {
+        margin-top: 24px;
+        width: 100%;
+        justify-content: center;
+      }
+      /* footer */
+      footer {
+        background: var(--ink);
+        color: #b8bbd2;
+        padding: 80px 0 30px;
+      }
+      footer .cols {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 60px;
+        padding-bottom: 50px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      footer h4 {
+        color: #fff;
+        font-size: 0.74rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+      footer a:hover {
+        color: #fff;
+      }
+      footer .brand strong {
+        color: #fff;
+      }
+      footer .brand em {
+        color: #ff7a82;
+      }
+      footer p {
+        font-size: 0.92rem;
+        margin-bottom: 8px;
+      }
+      .legal {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding-top: 26px;
+        font-size: 0.78rem;
+      }
+      .rv {
+        opacity: 0;
+        transform: translateY(26px);
+        transition:
+          opacity 0.8s,
+          transform 0.8s;
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 960px) {
+        .links a:not(.btn) {
+          display: none;
+        }
+        .hero .wrap,
+        .about .wrap,
+        .involve .wrap {
+          grid-template-columns: 1fr;
+          gap: 50px;
+        }
+        .hero-media {
+          max-width: 440px;
+        }
+        .hero-media .small {
+          left: -10px;
+        }
+        .prog,
+        .prog:nth-child(even) {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+        .prog:nth-child(even) .ph,
+        .prog:nth-child(even) .n,
+        .prog:nth-child(even) .txt {
+          grid-column: auto;
+          grid-row: auto;
+          order: 0;
+        }
+        .gov .grid,
+        .facts {
+          grid-template-columns: 1fr 1fr;
+        }
+        .gov .cell {
+          border-bottom: 1px solid var(--ink);
+        }
+        footer .cols {
+          grid-template-columns: 1fr;
+        }
+        .people {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 560px) {
+        .wrap {
+          padding: 0 20px;
+        }
+        .gov .grid,
+        .facts {
+          grid-template-columns: 1fr;
+        }
+        .brand em {
+          display: none;
+        }
+        .strip .wrap span:last-child {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .rv {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
 
-<div class="strip"><div class="wrap"><span><b>Registered Incorporated Trustees</b> · CAC IT No. 9654044</span><span>48 Oakland Centre, Aguiyi Ironsi Street, Maitama, Abuja</span></div></div>
-<header><div class="wrap"><nav>
- <a href="#top" class="brand"><svg><use href="#mark"/></svg><span><strong>BLUETEIN</strong><em>HUMANITARIAN FOUNDATION</em></span></a>
- <div class="links"><a href="#about">Who we are</a><a href="#work">Our work</a><a href="#trust">Accountability</a><a href="#team">Leadership</a><a href="#join" class="btn">Partner with us</a></div>
-</nav></div></header>
+      /* donate */
+      .donate {
+        background: var(--blue);
+        color: #fff;
+        padding: 110px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .donate:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.05) 0 2px,
+          transparent 2px 26px
+        );
+      }
+      .donate .wrap {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+      .donate h2 {
+        font-size: clamp(2rem, 3.8vw, 3.2rem);
+        margin-bottom: 22px;
+      }
+      .donate .eyebrow {
+        color: #ffb3b8;
+      }
+      .donate p.t {
+        color: #dfe2ff;
+        margin-bottom: 14px;
+      }
+      .dbox {
+        background: #fff;
+        color: var(--ink);
+        padding: 38px;
+        border-top: 5px solid var(--red);
+        box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.55);
+      }
+      .dbox h3 {
+        font-size: 1.5rem;
+        margin-bottom: 6px;
+      }
+      .amts {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: 16px 0 4px;
+      }
+      .amts button {
+        padding: 12px 4px;
+        border: 1.5px solid var(--line);
+        background: var(--paper);
+        font: 700 0.85rem var(--sans);
+        cursor: pointer;
+        color: var(--ink);
+      }
+      .amts button.on,
+      .amts button:hover {
+        border-color: var(--blue);
+        background: var(--blue);
+        color: #fff;
+      }
+      .bank {
+        margin-top: 26px;
+        padding-top: 22px;
+        border-top: 1px dashed var(--line);
+      }
+      .bank h4 {
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--mute);
+        margin-bottom: 12px;
+      }
+      .bank dl {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 8px 12px;
+        font-size: 0.95rem;
+      }
+      .bank dt {
+        color: var(--mute);
+      }
+      .bank dd {
+        font-weight: 700;
+      }
+      .copy {
+        margin-top: 14px;
+        padding: 10px 18px;
+        border: 1.5px solid var(--ink);
+        background: transparent;
+        font: 700 0.82rem var(--sans);
+        cursor: pointer;
+      }
+      .copy:hover {
+        background: var(--ink);
+        color: #fff;
+      }
+      .ok {
+        margin-top: 14px;
+        font-weight: 700;
+        color: #0a7a3d;
+      }
+      @media (max-width: 960px) {
+        .donate .wrap {
+          grid-template-columns: 1fr;
+          gap: 44px;
+        }
+      }
+      @media (max-width: 560px) {
+        .amts {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="mark" viewBox="172 84 286 356">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M200 110H320A55 55 0 0 1 320 220H200M200 110V410M200 220H335A95 95 0 0 1 335 410H200"
+              stroke="#E8212B"
+              stroke-width="40"
+            />
+            <path
+              d="M200 110H320A55 55 0 0 1 320 220H200M200 110V410M200 220H335A95 95 0 0 1 335 410H200"
+              stroke="#F5F2EC"
+              stroke-width="22"
+            />
+            <path
+              d="M200 110H320A55 55 0 0 1 320 220H200M200 110V410M200 220H335A95 95 0 0 1 335 410H200"
+              stroke="#1B2BE0"
+              stroke-width="8"
+            />
+            <path
+              d="M295 352C250 322 252 285 276 285 287 285 295 292 295 300 295 292 303 285 314 285 338 285 340 322 295 352Z"
+              fill="#E8212B"
+              stroke="none"
+            />
+          </g>
+        </symbol>
+        <symbol id="markw" viewBox="172 84 286 356">
+          <g
+            fill="none"
+            stroke="#fff"
+            stroke-width="22"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M200 110H320A55 55 0 0 1 320 220H200M200 110V410M200 220H335A95 95 0 0 1 335 410H200"
+            />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
 
-<section class="hero" id="top"><div class="wrap">
- <div>
-  <div class="eyebrow">Maitama, Abuja · Nigeria</div>
-  <h1>Giving talent a <em>fair start</em>, wherever it was born.</h1>
-  <p class="lead">We equip young people, women and families with skills, enterprise support and scholarships, and we work for peace in the communities they call home.</p>
-  <div class="cta"><a href="#work" class="btn">See our work →</a><a href="#join" class="btn ghost">Get involved</a></div>
- </div>
- <div class="hero-media">
-  <div class="badge">Registered<b>July 2026</b></div>
-  <div class="ph big"><img src="images/hero.jpg" alt="Young people at a Bluetein Foundation skills session" onerror="this.remove()"><svg class="wm"><use href="#markw"/></svg><small>images / hero.jpg</small></div>
-  <div class="ph warm small"><img src="images/community.jpg" alt="Community members" onerror="this.remove()"></div>
- </div>
-</div></section>
+    <div class="strip">
+      <div class="wrap">
+        <span><b>Registered Incorporated Trustees</b> · CAC IT No. 9654044</span
+        ><span>48 Oakland Centre, Aguiyi Ironsi Street, Maitama, Abuja</span>
+      </div>
+    </div>
+    <header>
+      <div class="wrap">
+        <nav>
+          <a href="#top" class="brand"
+            ><svg><use href="#mark" /></svg
+            ><span
+              ><strong>BLUETEIN</strong><em>HUMANITARIAN FOUNDATION</em></span
+            ></a
+          >
+          <div class="links">
+            <a href="#about">Who we are</a><a href="#work">Our work</a
+            ><a href="#trust">Accountability</a><a href="#team">Leadership</a
+            ><a href="#join">Partner</a
+            ><a href="#donate" class="btn red">Donate</a>
+          </div>
+        </nav>
+      </div>
+    </header>
 
-<section class="about" id="about"><div class="wrap">
- <div class="ph rv"><img src="images/about.jpg" alt="Foundation volunteers with beneficiaries" onerror="this.remove()"><svg class="wm"><use href="#markw"/></svg><small>images / about.jpg</small></div>
- <div class="rv">
-  <div class="eyebrow">Who we are</div>
-  <h2>A not-for-profit, non-political foundation built on one belief.</h2>
-  <p>Bluetein Humanitarian Foundation is a registered Incorporated Trustees organisation based in Maitama, Abuja. We exist to widen opportunity for youths, women and the less privileged, and to strengthen peace and peaceful coexistence in our communities.</p>
-  <p>Our income comes from grants, donations, membership dues and voluntary contributions, and every naira is applied to our stated objectives.</p>
-  <div class="quote">Opportunity should not depend on where a person was born.</div>
- </div>
-</div></section>
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow">Maitama, Abuja · Nigeria</div>
+          <h1>Giving talent a <em>fair start</em>, wherever it was born.</h1>
+          <p class="lead">
+            We equip young people, women and families with skills, enterprise
+            support and scholarships, and we work for peace in the communities
+            they call home.
+          </p>
+          <div class="cta">
+            <a href="#work" class="btn">See our work →</a
+            ><a href="#donate" class="btn red">Donate now</a
+            ><a href="#join" class="btn ghost">Get involved</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="badge">Registered<b>July 2026</b></div>
+          <div class="ph big">
+            <img
+              src="images/hero.jpg"
+              alt="Young people at a Bluetein Foundation skills session"
+              onerror="this.remove()"
+            /><svg class="wm"><use href="#markw" /></svg
+            ><small>images / hero.jpg</small>
+          </div>
+          <div class="ph warm small">
+            <img
+              src="images/community.jpg"
+              alt="Community members"
+              onerror="this.remove()"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="progs" id="work"><div class="wrap">
- <div class="head rv"><div><div class="eyebrow">Our work</div><h2>Three commitments, one purpose.</h2></div><p>Our objectives are set out in our constitution and guide every programme we run.</p></div>
+    <section class="about" id="about">
+      <div class="wrap">
+        <div class="ph rv">
+          <img
+            src="images/about.jpg"
+            alt="Foundation volunteers with beneficiaries"
+            onerror="this.remove()"
+          /><svg class="wm"><use href="#markw" /></svg
+          ><small>images / about.jpg</small>
+        </div>
+        <div class="rv">
+          <div class="eyebrow">Who we are</div>
+          <h2>
+            A not-for-profit, non-political foundation built on one belief.
+          </h2>
+          <p>
+            Bluetein Humanitarian Foundation is a registered Incorporated
+            Trustees organisation based in Maitama, Abuja. We exist to widen
+            opportunity for youths, women and the less privileged, and to
+            strengthen peace and peaceful coexistence in our communities.
+          </p>
+          <p>
+            Our income comes from grants, donations, membership dues and
+            voluntary contributions, and every naira is applied to our stated
+            objectives.
+          </p>
+          <div class="quote">
+            Opportunity should not depend on where a person was born.
+          </div>
+        </div>
+      </div>
+    </section>
 
- <div class="prog rv"><div class="n">01</div><div class="txt"><h3>Skills &amp; enterprise</h3><p>Practical skills acquisition and entrepreneurial programmes that move youths, women and the less privileged from potential to income.</p><ul><li>Skills acquisition</li><li>Entrepreneurship</li><li>Youths &amp; women</li></ul></div>
-  <div class="ph"><img src="images/skills.jpg" alt="Skills training in progress" onerror="this.remove()"><svg class="wm"><use href="#markw"/></svg><small>images / skills.jpg</small></div></div>
+    <section class="progs" id="work">
+      <div class="wrap">
+        <div class="head rv">
+          <div>
+            <div class="eyebrow">Our work</div>
+            <h2>Three commitments, one purpose.</h2>
+          </div>
+          <p>
+            Our objectives are set out in our constitution and guide every
+            programme we run.
+          </p>
+        </div>
 
- <div class="prog rv"><div class="n">02</div><div class="txt"><h3>Peace &amp; coexistence</h3><p>Communities thrive when people trust one another. We promote dialogue and peaceful coexistence, and we do it without political affiliation.</p><ul><li>Dialogue</li><li>Community peace</li><li>Non-political</li></ul></div>
-  <div class="ph warm"><img src="images/peace.jpg" alt="Community dialogue session" onerror="this.remove()"><svg class="wm"><use href="#markw"/></svg><small>images / peace.jpg</small></div></div>
+        <div class="prog rv">
+          <div class="n">01</div>
+          <div class="txt">
+            <h3>Skills &amp; enterprise</h3>
+            <p>
+              Practical skills acquisition and entrepreneurial programmes that
+              move youths, women and the less privileged from potential to
+              income.
+            </p>
+            <ul>
+              <li>Skills acquisition</li>
+              <li>Entrepreneurship</li>
+              <li>Youths &amp; women</li>
+            </ul>
+          </div>
+          <div class="ph">
+            <img
+              src="images/skills.jpg"
+              alt="Skills training in progress"
+              onerror="this.remove()"
+            /><svg class="wm"><use href="#markw" /></svg
+            ><small>images / skills.jpg</small>
+          </div>
+        </div>
 
- <div class="prog rv"><div class="n">03</div><div class="txt"><h3>Scholarships &amp; education</h3><p>Scholarship and financial support so that talented, promising students in our communities can pursue higher education.</p><ul><li>Scholarships</li><li>Higher education</li><li>Financial support</li></ul></div>
-  <div class="ph sand"><img src="images/scholarship.jpg" alt="Students at university" onerror="this.remove()"><svg class="wm"><use href="#markw"/></svg><small>images / scholarship.jpg</small></div></div>
-</div></section>
+        <div class="prog rv">
+          <div class="n">02</div>
+          <div class="txt">
+            <h3>Peace &amp; coexistence</h3>
+            <p>
+              Communities thrive when people trust one another. We promote
+              dialogue and peaceful coexistence, and we do it without political
+              affiliation.
+            </p>
+            <ul>
+              <li>Dialogue</li>
+              <li>Community peace</li>
+              <li>Non-political</li>
+            </ul>
+          </div>
+          <div class="ph warm">
+            <img
+              src="images/peace.jpg"
+              alt="Community dialogue session"
+              onerror="this.remove()"
+            /><svg class="wm"><use href="#markw" /></svg
+            ><small>images / peace.jpg</small>
+          </div>
+        </div>
 
-<section class="band"><div class="ph"><img src="images/band.jpg" alt="Foundation outreach" onerror="this.remove()"><small style="z-index:4">images / band.jpg</small></div>
- <div class="wrap rv"><div class="eyebrow" style="color:#ff9aa0">Why it matters</div><h2>Every scholarship, every trained trade, every resolved dispute is a <em>future rebuilt</em>.</h2></div></section>
+        <div class="prog rv">
+          <div class="n">03</div>
+          <div class="txt">
+            <h3>Scholarships &amp; education</h3>
+            <p>
+              Scholarship and financial support so that talented, promising
+              students in our communities can pursue higher education.
+            </p>
+            <ul>
+              <li>Scholarships</li>
+              <li>Higher education</li>
+              <li>Financial support</li>
+            </ul>
+          </div>
+          <div class="ph sand">
+            <img
+              src="images/scholarship.jpg"
+              alt="Students at university"
+              onerror="this.remove()"
+            /><svg class="wm"><use href="#markw" /></svg
+            ><small>images / scholarship.jpg</small>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="gov" id="trust"><div class="wrap">
- <div class="head rv"><div><div class="eyebrow">Accountability</div><h2>Governance you can check.</h2></div><p>These commitments come straight from our registered constitution.</p></div>
- <div class="grid rv">
-  <div class="cell"><span>01</span><b>Funds serve the mission</b><p>Income and property are applied solely to our objectives. Nothing is paid to members as profit.</p></div>
-  <div class="cell"><span>02</span><b>Audited every year</b><p>Independent, licensed auditors report to the Annual General Meeting and returns are filed with the CAC.</p></div>
-  <div class="cell"><span>03</span><b>Three-signatory control</b><p>The Chairman, Financial Secretary and Treasurer are the account signatories, and the Chairman signs every transaction.</p></div>
-  <div class="cell"><span>04</span><b>Written approvals</b><p>Disbursements are made only on written approval signed by the Chairman and the Financial Secretary.</p></div>
- </div>
- <div class="facts rv"><div><small>Legal status</small><strong>Incorporated Trustees</strong></div><div><small>CAC IT number</small><strong>9654044</strong></div><div><small>Registered</small><strong>3 July 2026</strong></div><div><small>Principal activity</small><strong>Foundation-based association</strong></div></div>
-</div></section>
+    <section class="band">
+      <div class="ph">
+        <img
+          src="images/band.jpg"
+          alt="Foundation outreach"
+          onerror="this.remove()"
+        /><small style="z-index: 4">images / band.jpg</small>
+      </div>
+      <div class="wrap rv">
+        <div class="eyebrow" style="color: #ff9aa0">Why it matters</div>
+        <h2>
+          Every scholarship, every trained trade, every resolved dispute is a
+          <em>future rebuilt</em>.
+        </h2>
+      </div>
+    </section>
 
-<section class="lead-s" id="team"><div class="wrap">
- <div class="head rv"><div><div class="eyebrow">Leadership</div><h2>The trustees behind the work.</h2></div></div>
- <div class="people rv">
-  <div class="person"><div class="ph init" data-i="HI"><img src="images/huzaifa.jpg" alt="Huzaifa Isa" onerror="this.remove()"></div><h3>Huzaifa Isa</h3><p>Chairman · Trustee</p></div>
-  <div class="person"><div class="ph warm init" data-i="SH"><img src="images/samira.jpg" alt="Samira Halilu" onerror="this.remove()"></div><h3>Samira Halilu</h3><p>Secretary · Trustee</p></div>
- </div>
-</div></section>
+    <section class="gov" id="trust">
+      <div class="wrap">
+        <div class="head rv">
+          <div>
+            <div class="eyebrow">Accountability</div>
+            <h2>Governance you can check.</h2>
+          </div>
+          <p>
+            These commitments come straight from our registered constitution.
+          </p>
+        </div>
+        <div class="grid rv">
+          <div class="cell">
+            <span>01</span><b>Funds serve the mission</b>
+            <p>
+              Income and property are applied solely to our objectives. Nothing
+              is paid to members as profit.
+            </p>
+          </div>
+          <div class="cell">
+            <span>02</span><b>Audited every year</b>
+            <p>
+              Independent, licensed auditors report to the Annual General
+              Meeting and returns are filed with the CAC.
+            </p>
+          </div>
+          <div class="cell">
+            <span>03</span><b>Three-signatory control</b>
+            <p>
+              The Chairman, Financial Secretary and Treasurer are the account
+              signatories, and the Chairman signs every transaction.
+            </p>
+          </div>
+          <div class="cell">
+            <span>04</span><b>Written approvals</b>
+            <p>
+              Disbursements are made only on written approval signed by the
+              Chairman and the Financial Secretary.
+            </p>
+          </div>
+        </div>
+        <div class="facts rv">
+          <div>
+            <small>Legal status</small><strong>Incorporated Trustees</strong>
+          </div>
+          <div><small>CAC IT number</small><strong>9654044</strong></div>
+          <div><small>Registered</small><strong>3 July 2026</strong></div>
+          <div>
+            <small>Principal activity</small
+            ><strong>Foundation-based association</strong>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="involve" id="join"><div class="wrap">
- <div class="rv">
-  <div class="eyebrow">Get involved</div>
-  <h2>Build this with us.</h2>
-  <p>We welcome grants, donations, voluntary contributions and partnerships with organisations that share our aims. Tell us how you would like to help and we will reply personally.</p>
-  <ul class="ways"><li><i>01</i>Fund a scholarship or a skills cohort</li><li><i>02</i>Partner as an organisation or sponsor</li><li><i>03</i>Volunteer your time and expertise</li><li><i>04</i>Join as a member</li></ul>
- </div>
- <form class="rv" id="f"><h3>Send us a message</h3>
-  <label for="n">Full name</label><input id="n" required>
-  <label for="e">Email</label><input id="e" type="email" required>
-  <label for="w">I would like to</label><select id="w"><option>Make a donation</option><option>Partner with the Foundation</option><option>Volunteer</option><option>Join as a member</option><option>Something else</option></select>
-  <label for="m">Message</label><textarea id="m" rows="4"></textarea>
-  <button class="btn red" type="submit">Send message →</button>
- </form>
-</div></section>
+    <section class="lead-s" id="team">
+      <div class="wrap">
+        <div class="head rv">
+          <div>
+            <div class="eyebrow">Leadership</div>
+            <h2>The trustees behind the work.</h2>
+          </div>
+        </div>
+        <div class="people rv">
+          <div class="person">
+            <div class="ph init" data-i="HI">
+              <img
+                src="images/huzaifa.jpg"
+                alt="Huzaifa Isa"
+                onerror="this.remove()"
+              />
+            </div>
+            <h3>Huzaifa Isa</h3>
+            <p>Chairman · Trustee</p>
+          </div>
+          <div class="person">
+            <div class="ph warm init" data-i="SH">
+              <img
+                src="images/samira.jpg"
+                alt="Samira Halilu"
+                onerror="this.remove()"
+              />
+            </div>
+            <h3>Samira Halilu</h3>
+            <p>Secretary · Trustee</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<footer><div class="wrap">
- <div class="cols">
-  <div><a href="#top" class="brand"><svg><use href="#markw"/></svg><span><strong>BLUETEIN</strong><em>HUMANITARIAN FOUNDATION</em></span></a><p style="margin-top:22px;max-width:340px">Empowering youths, women and the less privileged, and building peace in our communities.</p></div>
-  <div><h4>Visit</h4><p>48 Oakland Centre,<br>Aguiyi Ironsi Street, Maitama,<br>Abuja, FCT, Nigeria</p></div>
-  <div><h4>Contact</h4><p><a href="mailto:huzaifaisa@gmail.com">huzaifaisa@gmail.com</a></p><p>CAC IT No. 9654044</p></div>
- </div>
- <div class="legal"><span>© 2026 Bluetein Humanitarian Foundation. All rights reserved.</span><span>A not-for-profit, non-political organisation.</span></div>
-</div></footer>
+    <section class="donate" id="donate">
+      <div class="wrap">
+        <div class="rv">
+          <div class="eyebrow">Support our work</div>
+          <h2>Your gift becomes a scholarship, a skill, a livelihood.</h2>
+          <p class="t">
+            We are funded by grants, donations, membership dues and voluntary
+            contributions. Under our constitution, every naira is applied solely
+            to our objectives and our accounts are audited each year.
+          </p>
+          <p class="t">
+            Prefer to give as an organisation or by grant?
+            <a href="#join" style="text-decoration: underline">Contact us</a>.
+          </p>
+        </div>
+        <div class="dbox rv">
+          <h3>Make a donation</h3>
+          <div class="amts" id="amts">
+            <button data-a="5000">₦5,000</button
+            ><button data-a="10000" class="on">₦10,000</button
+            ><button data-a="25000">₦25,000</button
+            ><button data-a="50000">₦50,000</button>
+          </div>
+          <label for="amt">Amount (₦)</label
+          ><input id="amt" type="number" min="500" step="500" value="10000" />
+          <div id="online" hidden>
+            <label for="de">Your email (for your receipt)</label
+            ><input id="de" type="email" placeholder="you@example.com" />
+            <button
+              class="btn red"
+              id="give"
+              type="button"
+              style="width: 100%; justify-content: center; margin-top: 22px"
+            >
+              Give securely online →
+            </button>
+            <p style="font-size: 0.78rem; color: var(--mute); margin-top: 10px">
+              Card, bank transfer or USSD, processed securely by our payment
+              partner.
+            </p>
+          </div>
+          <div class="bank" id="bank" hidden>
+            <h4>Or pay by bank transfer</h4>
+            <dl>
+              <dt>Bank</dt>
+              <dd id="bk"></dd>
+              <dt>Account name</dt>
+              <dd id="bn"></dd>
+              <dt>Account number</dt>
+              <dd id="ba"></dd>
+            </dl>
+            <button class="copy" id="cp" type="button">
+              Copy account number
+            </button>
+            <p style="font-size: 0.8rem; color: var(--mute); margin-top: 12px">
+              After transferring, email us your name and proof of payment so we
+              can acknowledge your gift.
+            </p>
+          </div>
+          <p id="soon" hidden style="margin-top: 22px; color: var(--mute)">
+            Online giving opens shortly. To give now, please
+            <a
+              href="#join"
+              style="
+                color: var(--blue);
+                font-weight: 700;
+                text-decoration: underline;
+              "
+              >send us a message</a
+            >.
+          </p>
+          <p class="ok" id="thanks" hidden>
+            Thank you! Your gift has been received. A receipt will be sent to
+            your email.
+          </p>
+        </div>
+      </div>
+    </section>
 
-<script>
-document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
- var g=function(i){return document.getElementById(i).value};
- location.href='mailto:huzaifaisa@gmail.com?subject='+encodeURIComponent(g('w')+' - '+g('n'))+'&body='+encodeURIComponent(g('m')+'\n\nFrom: '+g('n')+' ('+g('e')+')');});
-(function(){var els=document.querySelectorAll('.rv');
- if(!('IntersectionObserver' in window)){els.forEach(function(x){x.classList.add('in')});return}
- var io=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
- els.forEach(function(x){io.observe(x)});})();
-</script>
-</body>
+    <section class="involve" id="join">
+      <div class="wrap">
+        <div class="rv">
+          <div class="eyebrow">Get involved</div>
+          <h2>Build this with us.</h2>
+          <p>
+            We welcome grants, donations, voluntary contributions and
+            partnerships with organisations that share our aims. Tell us how you
+            would like to help and we will reply personally.
+          </p>
+          <ul class="ways">
+            <li><i>01</i>Fund a scholarship or a skills cohort</li>
+            <li><i>02</i>Partner as an organisation or sponsor</li>
+            <li><i>03</i>Volunteer your time and expertise</li>
+            <li><i>04</i>Join as a member</li>
+          </ul>
+        </div>
+        <form class="rv" id="f">
+          <h3>Send us a message</h3>
+          <label for="n">Full name</label><input id="n" required />
+          <label for="e">Email</label><input id="e" type="email" required />
+          <label for="w">I would like to</label
+          ><select id="w">
+            <option>Make a donation</option>
+            <option>Partner with the Foundation</option>
+            <option>Volunteer</option>
+            <option>Join as a member</option>
+            <option>Something else</option>
+          </select>
+          <label for="m">Message</label><textarea id="m" rows="4"></textarea>
+          <button class="btn red" type="submit">Send message →</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <a href="#top" class="brand"
+              ><svg><use href="#markw" /></svg
+              ><span
+                ><strong>BLUETEIN</strong><em>HUMANITARIAN FOUNDATION</em></span
+              ></a
+            >
+            <p style="margin-top: 22px; max-width: 340px">
+              Empowering youths, women and the less privileged, and building
+              peace in our communities.
+            </p>
+          </div>
+          <div>
+            <h4>Visit</h4>
+            <p>
+              48 Oakland Centre,<br />Aguiyi Ironsi Street, Maitama,<br />Abuja,
+              FCT, Nigeria
+            </p>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <p><a href="#donate">Donate</a></p>
+            <p>
+              <a href="mailto:huzaifaisa@gmail.com">huzaifaisa@gmail.com</a>
+            </p>
+            <p>CAC IT No. 9654044</p>
+          </div>
+        </div>
+        <div class="legal">
+          <span
+            >© 2026 Bluetein Humanitarian Foundation. All rights reserved.</span
+          ><span>A not-for-profit, non-political organisation.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      /* ============ DONATION SETTINGS - fill these in ============
+   1) paystackKey : your Paystack PUBLIC key (starts pk_live_...) for the on-page card/transfer popup
+   2) paymentLink : OR a Paystack / Flutterwave payment-page link (https://paystack.com/pay/...)
+   3) bank        : the Foundation's account (shown for direct transfers)
+   Leave any of them empty to hide that option. */
+      var DONATE = {
+        paystackKey: "",
+        paymentLink: "",
+        bank: {
+          name: "",
+          accountName: "BLUETEIN HUMANITARIAN FOUNDATION",
+          account: "",
+        },
+      };
+      (function () {
+        var $ = function (i) {
+            return document.getElementById(i);
+          },
+          amt = $("amt");
+        var hasOnline = DONATE.paystackKey || DONATE.paymentLink,
+          hasBank = DONATE.bank.account && DONATE.bank.name;
+        if (hasOnline) $("online").hidden = false;
+        if (hasBank) {
+          $("bank").hidden = false;
+          $("bk").textContent = DONATE.bank.name;
+          $("bn").textContent = DONATE.bank.accountName;
+          $("ba").textContent = DONATE.bank.account;
+        }
+        if (!hasOnline && !hasBank) $("soon").hidden = false;
+        document.querySelectorAll("#amts button").forEach(function (b) {
+          b.onclick = function () {
+            document.querySelectorAll("#amts button").forEach(function (x) {
+              x.classList.remove("on");
+            });
+            b.classList.add("on");
+            amt.value = b.dataset.a;
+          };
+        });
+        amt.oninput = function () {
+          document.querySelectorAll("#amts button").forEach(function (x) {
+            x.classList.toggle("on", x.dataset.a === amt.value);
+          });
+        };
+        $("cp").onclick = function () {
+          var t = DONATE.bank.account;
+          (navigator.clipboard
+            ? navigator.clipboard.writeText(t)
+            : Promise.reject()
+          )
+            .then(function () {
+              $("cp").textContent = "Copied ✓";
+            })
+            .catch(function () {
+              $("cp").textContent = t;
+            });
+        };
+        if (DONATE.paystackKey) {
+          var s = document.createElement("script");
+          s.src = "https://js.paystack.co/v1/inline.js";
+          document.head.appendChild(s);
+        }
+        $("give").onclick = function () {
+          var a = parseInt(amt.value, 10);
+          if (!a || a < 500) {
+            alert("Please enter an amount of at least ₦500.");
+            return;
+          }
+          if (DONATE.paystackKey) {
+            var em = $("de").value;
+            if (!/\S+@\S+\.\S+/.test(em)) {
+              alert("Please enter a valid email for your receipt.");
+              return;
+            }
+            if (!window.PaystackPop) {
+              alert("Payment is loading, please try again in a moment.");
+              return;
+            }
+            PaystackPop.setup({
+              key: DONATE.paystackKey,
+              email: em,
+              amount: a * 100,
+              currency: "NGN",
+              ref: "BHF" + Date.now(),
+              metadata: {
+                custom_fields: [
+                  {
+                    display_name: "Donation to",
+                    variable_name: "cause",
+                    value: "Bluetein Humanitarian Foundation",
+                  },
+                ],
+              },
+              callback: function () {
+                $("thanks").hidden = false;
+              },
+              onClose: function () {},
+            }).openIframe();
+          } else if (DONATE.paymentLink) {
+            window.open(DONATE.paymentLink, "_blank", "noopener");
+          }
+        };
+      })();
+    </script>
+    <script>
+      document.getElementById("f").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var g = function (i) {
+          return document.getElementById(i).value;
+        };
+        location.href =
+          "mailto:huzaifaisa@gmail.com?subject=" +
+          encodeURIComponent(g("w") + " - " + g("n")) +
+          "&body=" +
+          encodeURIComponent(
+            g("m") + "\n\nFrom: " + g("n") + " (" + g("e") + ")",
+          );
+      });
+      (function () {
+        var els = document.querySelectorAll(".rv");
+        if (!("IntersectionObserver" in window)) {
+          els.forEach(function (x) {
+            x.classList.add("in");
+          });
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (a) {
+            a.forEach(function (x) {
+              if (x.isIntersecting) {
+                x.target.classList.add("in");
+                io.unobserve(x.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        els.forEach(function (x) {
+          io.observe(x);
+        });
+      })();
+    </script>
+  </body>
 </html>
